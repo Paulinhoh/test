@@ -39,6 +39,17 @@ services:
       - ./app-storage:/var/www/html/storage
     networks:
       - psytalk-net
+  
+  psytalk-landing:
+    image: nginx:alpine
+    container_name: psytalk-landing
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ../landing-page:/usr/share/nginx/html:ro
+    networks:
+      - psytalk-net
 
 networks:
   psytalk-net:

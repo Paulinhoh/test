@@ -27,7 +27,9 @@ if [ ! -f .env ]; then
 fi
 
 # 4. Criar diretórios persistentes
-mkdir -p db-data app-storage
+mkdir -p db-data app-storage/cache app-storage/logs app-storage/sessions app-storage/uploads
+sudo chown -R 33:33 app-storage
+sudo chmod -R 775 app-storage
 
 # 5. Configurar Firewall UFW (SSH + HTTP/HTTPS)
 echo "[+] Configurando regras de firewall (UFW)..."
