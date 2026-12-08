@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PsyTalk — Agendamento Web | GEPPESI & Laboratório CT-12</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --secondary: #0f172a;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --accent-border: #99f6e4;
+      --success: #059669;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+      --info-text: #1e40af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(45, 212, 191, 0.2);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #5eead4;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+    }
+    .hero h1 {
+      margin: 0 auto 0.75rem;
+      max-width: 780px;
+      font-size: 2.2rem;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0 auto 1.75rem;
+      max-width: 680px;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: #14b8a6;
+      color: #042f2e;
+    }
+    .btn-primary:hover { background: #2dd4bf; }
+    .btn-outline {
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.16); }
+
+    .container {
+      max-width: 960px;
+      margin: -1.75rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--secondary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.15rem;
+    }
+    .conn-box {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+    .conn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed #99f6e4;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .conn-row:last-child { border-bottom: none; }
+    code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .step {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.15rem;
+    }
+    .step-body { flex: 1; }
+    .step-body strong { display: block; font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .alert-info {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      margin-top: 1rem;
+    }
+    .pill-ok {
+      display: inline-block;
+      background: #d1fae5;
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #f1f5f9; color: var(--secondary); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="badge">DCOMP / UFS • GEPPESI &amp; LABORATÓRIO CT-12 (SALA 201)</div>
+    <h1>PsyTalk — Central Web de Agendamentos</h1>
+    <p>Agende atendimentos psicológicos, orientações de pesquisa, reuniões de grupo e horários de bancada no Laboratório CT-12 diretamente pelo navegador, sem instalar nada.</p>
+    <div class="hero-actions">
+      <a href="#como-agendar" class="btn btn-primary">Como Agendar um Horário</a>
+      <a href="#enderecos" class="btn btn-outline">Endereços de Acesso</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div id="enderecos" class="grid-2">
+      <div class="card" style="margin-bottom: 0;">
+        <h2>🌐 Endereços de Acesso Web</h2>
+        <p style="font-size: 0.93rem; color: var(--muted); margin-top: 0;">Abra o navegador de qualquer computador ou celular e acesse o endereço correspondente:</p>
+        <div class="conn-box">
+          <div class="conn-row">
+            <span><strong>Status do Sistema:</strong></span>
+            <span class="pill-ok">● ONLINE (HTTP/HTTPS)</span>
+          </div>
+          <div class="conn-row">
+            <span><strong>Rede Interna (Lab CT-12):</strong></span>
+            <code>http://10.12.20.10</code>
+          </div>
+          <div class="conn-row">
+            <span><strong>Acesso Externo (AWS EC2):</strong></span>
+            <code>http://&lt;IP-PUBLICO-EC2&gt;</code>
+          </div>
+          <div class="conn-row">
+            <span><strong>Painel Administrativo:</strong></span>
+            <code>/index.php/backend</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <h2>✨ Modalidades Disponíveis</h2>
+        <ul style="padding-left: 1.2rem; margin: 0;">
+          <li><strong>Acolhimento Psicológico (GEPPESI):</strong> Marcação sigilosa de triagens e atendimentos vinculados aos projetos de pesquisa e extensão.</li>
+          <li><strong>Orientação Acadêmica:</strong> Reserva de horários individuais com professores e coordenadores de pesquisa.</li>
+          <li><strong>Reuniões de Grupo:</strong> Bloqueio de horários para encontros de estudo e planejamento de projetos.</li>
+          <li><strong>Bancadas do Lab CT-12:</strong> Agendamento de estações de trabalho para análises de dados e experimentos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="como-agendar" class="card">
+      <h2>🧭 Passo a Passo para Realizar seu Agendamento</h2>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Escolha o Serviço e o Pesquisador / Recurso</strong>
+          <span>Ao abrir o portal do <strong>PsyTalk</strong> no navegador, selecione no primeiro menu a modalidade desejada (ex.: <em>Triagem Psicológica</em> ou <em>Orientação de Pesquisa</em>) e escolha o profissional ou bancada disponível.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Selecione a Data e o Horário Livre</strong>
+          <span>Clique sobre um dia disponível no calendário interativo à esquerda e escolha um dos horários livres exibidos à direita (apenas horários sem conflito são mostrados).</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Preencha seus Dados de Identificação</strong>
+          <span>Informe seu nome completo, e-mail, telefone e, se necessário, uma breve observação no campo de notas (ex.: matrícula ou tema da orientação).</span>
+        </div>
+      </div>
+
+      <div class="step" style="margin-bottom: 0;">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Confirme e Salve seu Comprovante</strong>
+          <span>Revise o resumo da reserva e clique em <strong>Confirmar Agendamento</strong>. O sistema exibirá o código da reserva na tela, permitindo cancelar ou reagendar posteriormente caso precise.</span>
+          <div class="alert-info">
+            <strong>🔒 Privacidade Garantida:</strong> Todos os dados inseridos no PsyTalk são armazenados exclusivamente na infraestrutura gerenciada pelo projeto, em conformidade com a LGPD.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🛠️ Perguntas Frequentes (FAQ)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dúvida</th>
+            <th>Como Proceder</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Preciso instalar algum programa no computador ou celular?</strong></td>
+            <td>Não. O PsyTalk funciona 100% pelo navegador web (Chrome, Firefox, Edge ou Safari).</td>
+          </tr>
+          <tr>
+            <td><strong>Não aparecem horários disponíveis para o dia escolhido</strong></td>
+            <td>Significa que todos os horários daquele pesquisador já foram reservados ou é um dia sem expediente cadastrado. Selecione outra data destacada no calendário.</td>
+          </tr>
+          <tr>
+            <td><strong>Como acesso a área de gestão de agendas (Professores/Admin)?</strong></td>
+            <td>Adicione <code>/index.php/backend</code> ao final do endereço do portal e entre com seu usuário e senha administrativos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    Projeto de Engenharia de Redes • Departamento de Computação (DCOMP) — Universidade Federal de Sergipe (UFS)<br>
+    Plataforma PsyTalk (Produtividade e Gestão Web) • Sala 201, Prédio CT-12
+  </footer>
+
+</body>
+</html>
